@@ -1,0 +1,75 @@
+---
+title: Setting Up Modded Servers
+description: Learn how to install Fabric, Forge, or NeoForge modpacks on your paid server using our automatic Modpack Converter and panel tools.
+---
+
+import { Callout } from "fumadocs-ui/components/callout";
+import { Step, Steps } from "fumadocs-ui/components/steps";
+import { Tabs, Tab } from "fumadocs-ui/components/tabs";
+
+# Setting Up Modded Servers
+
+Running custom modpacks with **Fabric**, **Forge**, or **NeoForge** lets you completely transform your gameplay. Because modded loaders require significantly more memory and CPU overhead than vanilla or PaperMC setups, modded instances are supported on our **Paid Plans** (starting at $7/month).
+
+<Callout type="info" title="Not Sure How Much RAM You Need?">
+  Light Fabric packs usually run smoothly on **4–5 GB RAM**, while heavy Forge or NeoForge kitchen-sink modpacks often require **6–8+ GB RAM**. Check our built-in **RAM Calculator** on [nshst.com](https://nshst.com) before choosing your plan.
+</Callout>
+
+---
+
+## Step 1: Prepare Your Server Pack
+
+Dedicated servers cannot run client-only mods (such as shaders, minimaps, or UI overlays). Depending on where your modpack comes from, generate or download a clean server archive first:
+
+<Tabs items={['Modrinth (.mrpack) - Automatic Converter', 'CurseForge / Standard Server Zip']}>
+  <Tab value="Modrinth (.mrpack) - Automatic Converter">
+    ### Converting Modrinth Packs Automatically
+    1. Download your desired modpack from **Modrinth** (`.mrpack` format).
+    2. Open our [Modpack Converter](https://nshst.com/pack_converter/) and upload the `.mrpack` file.
+    3. The tool automatically strips out client-sided mods, fetches the required server files, and packages everything (`mods/`, `config/`, etc.) into a clean, ready-to-use server `.zip` archive.
+  </Tab>
+
+  <Tab value="CurseForge / Standard Server Zip">
+    ### Preparing CurseForge Server Files
+    1. Open the modpack page on **CurseForge** and navigate to the **Files** tab.
+    2. Look for the **Additional Files** section under the latest release and download the official **Server Pack** `.zip`.
+    3. Make sure the archive contains the root folders (`mods/`, `config/`, and any `scripts/` or `kubejs/` directories) rather than an inner subfolder.
+  </Tab>
+</Tabs>
+
+---
+
+## Step 2: Configure & Extract on Your Server
+
+<Steps>
+  <Step title="Select Your Mod Loader & Java Version">
+    1. Log into your **Pelican Panel** at [dash.nshst.com](https://dash.nshst.com) and open your server.
+    2. Navigate to the **Startup** tab in the sidebar.
+    3. Select the matching **Docker Image** (Java version) for your Minecraft release:
+       * **Minecraft 1.20.5+ / 1.21+:** Use **Java 21** (or **Java 25** if supported by your loader).
+       * **Minecraft 1.18 – 1.20.4:** Use **Java 17**.
+    4. Set the **Minecraft Version** and **Loader Version** variables to match your modpack's requirements, then run a clean reinstall via **Settings > Reinstall Server** if switching from PaperMC.
+  </Step>
+
+  <Step title="Upload & Extract into Root (/)">
+    1. Stop your server from the console dashboard.
+    2. Upload your generated server `.zip` directly into the server's root directory (`/`) using the web **File Manager** (or via [SFTP](/hosting/connecting-sftp) for very large archives).
+    3. Click the three dots (`...`) next to the `.zip` file in the File Manager and select **Unarchive** - this will automatically unpack `mods/`, `config/`, and all other required folders straight into `/`.
+  </Step>
+
+  <Step title="First Boot & World Generation">
+    1. Return to the **Console** tab and click **Start**.
+    2. Modded servers take longer to boot than PaperMC - allow 1 to 3 minutes for the loader to initialize all mods and generate the world.
+    3. Watch the terminal for `Done! For help, type "help"`.
+  </Step>
+</Steps>
+
+---
+
+## Troubleshooting Modded Crashes
+
+If your modded server fails to start or loops during initialization:
+
+* **Remaining Client-Only Mods:** If you uploaded a manual pack instead of using our [Modpack Converter](https://nshst.com/pack_converter/), ensure mods like *Sodium*, *Iris*, *Oculus*, *Embeddium*, or client-only HUD addons are removed from `mods/`. Look for errors mentioning `invalid dist DEDICATED_SERVER` in your console.
+* **Wrong Java Version:** A crash immediately on startup mentioning `UnsupportedClassVersionError` means your Docker Image in the **Startup** tab does not match the Java version required by your Minecraft version.
+* **Use AI Log Analyzer:** Run the **Log Analyzer** tab in your panel or check our [Handling Server Crashes](/hosting/server-crashes) guide for step-by-step diagnostics.

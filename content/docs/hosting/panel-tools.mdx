@@ -1,0 +1,86 @@
+---
+title: Built-in Panel Tools
+description: Save time with native Resource Pack hosting, 1-click Modrinth installers, AI Log Analysis, and free .playnshst.com subdomains.
+---
+
+import { Callout } from "fumadocs-ui/components/callout";
+import { Step, Steps } from "fumadocs-ui/components/steps";
+import { Tabs, Tab } from "fumadocs-ui/components/tabs";
+
+# Built-in Panel Tools
+
+Our control panel includes several custom, built-in utilities designed to eliminate tedious manual file editing, third-party hosting workarounds, and guesswork when troubleshooting your server.
+
+---
+
+## 1. Automatic Resource Pack Hosting
+
+Instead of uploading server resource packs to third-party file hosts and manually calculating SHA-1 checksums, the panel handles the entire process natively.
+
+<Steps>
+  <Step title="Upload Your Resource Pack">
+    1. Open your server in the **Pelican Panel**.
+    2. Navigate to the **Resource Pack** tab in the sidebar.
+    3. Click **Upload** and select your `.zip` archive (up to **80 MB**).
+  </Step>
+
+  <Step title="Automatic Configuration">
+    Once uploaded, the panel automatically hosts the file for your players and injects both the direct download URL and the exact **SHA-1 hash** straight into your `server.properties` file.
+  </Step>
+
+  <Step title="Restart to Apply">
+    Restart your server from the console dashboard so players are automatically prompted to download the pack when joining.
+  </Step>
+</Steps>
+
+---
+
+## 2. 1-Click Modrinth Plugins & Datapacks
+
+You don't need to download `.jar` or `.zip` files to your computer and re-upload them via SFTP for popular content.
+
+<Tabs items={['Plugins', 'Datapacks']}>
+  <Tab value="Plugins">
+    ### Installing PaperMC Plugins
+    1. Navigate to the **Minecraft Plugins** section in your server sidebar.
+    2. Use the search bar to find plugins directly from **Modrinth** (such as *Simple Voice Chat*, *Chunky*, or *VeinMiner*).
+    3. Click install - the panel fetches the compatible release and places it directly into your `plugins/` folder.
+    4. Restart your server to load the newly installed plugins.
+  </Tab>
+
+  <Tab value="Datapacks">
+    ### Installing World Datapacks
+    1. Open the **Modrinth Datapacks** section in your server sidebar.
+    2. Verify that the **Minecraft Version** and target **World** (`world` by default) match your setup.
+    3. Search and install datapacks (such as *Terralith* or *Dungeons and Taverns*).
+    4. Click **Reload datapacks** at the top of the page to activate them without restarting the entire server.
+  </Tab>
+</Tabs>
+
+---
+
+## 3. AI Log Analyzer
+
+If your server freezes, lags, or crashes, you don't have to read through hundreds of lines of raw Java stack traces on your own.
+
+<Steps>
+  <Step title="Run Analysis">
+    Navigate to the **Log Analyzer** tab in your server sidebar and click **Analyze Log**.
+  </Step>
+
+  <Step title="Review Plain-English Diagnostics">
+    The analyzer inspects your latest server logs and highlights the most likely root cause - such as a specific plugin stalling the main server thread, world-saving bottlenecks, or misconfigured pack files - along with actionable steps to fix it.
+  </Step>
+</Steps>
+
+<Callout type="info" title="Still Stuck?">
+  While the AI Log Analyzer catches most common plugin and configuration issues instantly, remember to double-check critical changes and feel free to open a support ticket if your server stays stuck in a boot loop.
+</Callout>
+
+---
+
+## 4. Free Subdomains & Startup Presets
+
+* **Custom `.playnshst.com` Subdomains:** Skip sharing raw `IP:Port` numbers with your friends. Open the **Subdomains** tab to claim a clean address (e.g., `yourserver.playnshst.com`) that automatically routes to your server's assigned port.
+* **Visual `server.properties`:** Toggle key settings like *Whitelist*, *Online Mode*, *Hardcore*, or *Enforce Secure Profile* using clean switches with built-in descriptions instead of editing raw text files.
+* **Optimized JVM Flags & Java Versions:** In the **Startup** tab, you can switch between pre-tuned Java runtimes (**Java 17**, **Java 21**, and **Java 25**) and use our pre-configured **Optimized** G1GC startup flags out of the box.

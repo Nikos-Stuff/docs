@@ -6,16 +6,19 @@
   "pages": [
     "---Getting Started---",
     "index",
+    "free-servers",
     "connecting-sftp",
-    
+
     "---Minecraft Configurations---",
+    "panel-tools",
     "voicechat-setup",
     "permissions",
-    
+    "modded-servers",
+
     "---Other Configurations---",
     "nginx-secure-setup",
 
-    
+
     "---Troubleshooting---",
     "server-crashes"
   ]
